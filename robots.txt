@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sikxhilton.github.io/sitemap.xml
