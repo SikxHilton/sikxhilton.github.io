@@ -84,3 +84,10 @@ html:not([data-theme=light]) .journal-article .discussion{background:#080d17c9}
 @media print{
   .journal-article .content>.side{position:static;max-height:none;overflow:visible}
 }
+
+/* Journal illustrated related-reading cards. The original hero remains visible until its replacement loads. */
+.journal-article .journal-hero-image[hidden],
+.journal-article .journal-related-image[hidden],
+.journal-article .art[hidden]{display:none!important}
+.journal-article .journal-related-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:2px;margin:0 0 12px;border:1px solid var(--line)}
+.journal-article .journal-related a{overflow:hidden}
