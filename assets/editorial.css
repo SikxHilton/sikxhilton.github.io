@@ -62,3 +62,25 @@ html:not([data-theme=light]) .journal-article .side{
 html:not([data-theme=light]) .journal-article .nav{background:#050912ee;backdrop-filter:blur(10px)}
 html:not([data-theme=light]) .journal-article .discussion{background:#080d17c9}
 @media(forced-colors:active){html:not([data-theme=light]) .journal-article::before{display:none}html:not([data-theme=light]) .journal-article .prose,html:not([data-theme=light]) .journal-article .side{text-shadow:none}}
+
+
+/* Journal: persistent related reading and contents on large desktop screens. */
+.journal-article .journal-related{margin:0 0 26px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.journal-article .journal-related a{display:block;margin:12px 0 0;padding:14px;border:1px solid var(--line);border-radius:3px;text-decoration:none;line-height:1.5;overflow-wrap:anywhere}
+.journal-article .journal-related a:hover,.journal-article .journal-related a:focus-visible{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--prism-edge) border-box}
+.journal-article .journal-related a strong{display:block;font:400 20px/1.25 Georgia,serif;color:var(--text)}
+.journal-article .journal-related a span{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+@media(min-width:1024px){
+  .journal-article .content>.side{
+    position:sticky;top:116px;align-self:start;min-width:0;
+    max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);
+    overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+    padding-right:12px;padding-bottom:12px;
+  }
+}
+@media(min-width:1024px) and (max-height:420px){
+  .journal-article .content>.side{position:static;max-height:none;overflow:visible}
+}
+@media print{
+  .journal-article .content>.side{position:static;max-height:none;overflow:visible}
+}
