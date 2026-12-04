@@ -26,3 +26,39 @@ html:not([data-theme=light]){--bg:#050507;--panel:#111217;--line:#2b2c34;--text:
 @media(forced-colors:active){
   .card:hover,.discussion:hover,.action:hover,button:hover{border:1px solid Highlight;background:Canvas;color:CanvasText}
 }
+
+
+/* Journal-only deep-space reading canvas. Reuse on future articles with body.journal-article. */
+html:not([data-theme=light]) body.journal-article{
+  --bg:#03050b;--panel:#0b101c;--text:#f3f5fa;--muted:#c5cbd9;--line:#65799d42;
+  background:var(--bg);isolation:isolate;
+}
+html:not([data-theme=light]) .journal-article::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 0%,#03050a55 28%,#03050a77 50%,#03050a44 73%,transparent 100%),
+    url("/assets/journal-starfield.svg") center center / cover no-repeat,
+    radial-gradient(ellipse at 8% 30%,#244b7955,transparent 48%),
+    radial-gradient(ellipse at 94% 75%,#34316c66,transparent 48%),
+    radial-gradient(ellipse at 75% 8%,#17466b55,transparent 41%),
+    radial-gradient(ellipse at 15% 92%,#162c5366,transparent 48%),
+    #03050b;
+}
+html:not([data-theme=light]) .journal-article .hero,
+html:not([data-theme=light]) .journal-article .content,
+html:not([data-theme=light]) .journal-article .prose,
+html:not([data-theme=light]) .journal-article .prose section,
+html:not([data-theme=light]) .journal-article .side{
+  background:transparent;box-shadow:none;
+}
+html:not([data-theme=light]) .journal-article .hero::before{display:none}
+html:not([data-theme=light]) .journal-article .paper-abstract{
+  background:transparent;border-color:var(--line);
+}
+html:not([data-theme=light]) .journal-article .prose,
+html:not([data-theme=light]) .journal-article .side{
+  color:var(--text);text-shadow:0 1px 3px #000,0 0 9px #02040b;
+}
+html:not([data-theme=light]) .journal-article .nav{background:#050912ee;backdrop-filter:blur(10px)}
+html:not([data-theme=light]) .journal-article .discussion{background:#080d17c9}
+@media(forced-colors:active){html:not([data-theme=light]) .journal-article::before{display:none}html:not([data-theme=light]) .journal-article .prose,html:not([data-theme=light]) .journal-article .side{text-shadow:none}}
