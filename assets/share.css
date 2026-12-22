@@ -1,0 +1,4 @@
+journal-share{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:22px 0;padding:18px 0;border-block:1px solid #9595ab66;color:inherit;font:500 14px/1.3 system-ui,sans-serif}
+journal-share strong{width:100%;margin-bottom:5px}
+body journal-share :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #9595ab99;border-radius:22px;color:inherit;background:#9292b015;cursor:pointer;font:inherit;text-decoration:none;letter-spacing:normal;text-transform:none}
+body journal-share :is(a,button):is(:hover,:focus-visible){background:#909aff30;box-shadow:0 0 12px #829fff55;border-color:currentColor}
